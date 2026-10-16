@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Intelligence artificielle — Thomas Balestro</title>
-  <meta name="description" content="Projets d'intelligence artificielle de Thomas Balestro : Conteur, un maître du jeu IA pour jeux de rôle en solo ou multijoueur, propulsé par un modèle local (Ollama), avec un moteur de règles qui empêche l'IA de tricher." />
+  <meta name="description" content="Projets d'intelligence artificielle de Thomas Balestro : Conteur, maître du jeu IA pour jeux de rôle, et Majordome, agent d'automatisation avec outils, accords et annulation, propulsés par des modèles locaux (Ollama)." />
   <meta name="author" content="Thomas Balestro" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://thomasbalestro.github.io/Portfolio/page/ia.html" />
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:site_name" content="Thomas Balestro — Portfolio" />
   <meta property="og:title" content="Intelligence artificielle — Thomas Balestro" />
-  <meta property="og:description" content="Projets d'intelligence artificielle de Thomas Balestro : Conteur, un maître du jeu IA pour jeux de rôle en solo ou multijoueur, propulsé par un modèle local (Ollama), avec un moteur de règles qui empêche l'IA de tricher." />
+  <meta property="og:description" content="Projets d'intelligence artificielle de Thomas Balestro : Conteur, maître du jeu IA pour jeux de rôle, et Majordome, agent d'automatisation avec outils, accords et annulation, propulsés par des modèles locaux (Ollama)." />
   <meta property="og:url" content="https://thomasbalestro.github.io/Portfolio/page/ia.html" />
   <meta property="og:image" content="https://thomasbalestro.github.io/Portfolio/media/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -191,7 +191,8 @@
     .ia-pipeline li { counter-increment: etape; font-size: 12px; color: var(--muted); padding-left: 26px; position: relative; }
     .ia-pipeline li::before { content: counter(etape); position: absolute; left: 0; top: 0; width: 18px; height: 18px; border: 1px solid var(--cyan); color: var(--cyan); font-size: 10px; display: grid; place-items: center; }
     .ia-pipeline b { color: var(--text); font-weight: 600; }
-    @media (max-width: 768px) { .captures { grid-template-columns: 1fr; } .project-card.featured .project-visual.capture { display: block !important; } }
+    .captures.captures-2 { grid-template-columns: 1fr; max-width: 50%; }
+    @media (max-width: 768px) { .captures.captures-2 { max-width: none; } .captures { grid-template-columns: 1fr; } .project-card.featured .project-visual.capture { display: block !important; } }
   </style>
 </head>
 <body>
@@ -233,8 +234,8 @@
   <div class="page-category">// Catégorie 05</div>
   <h1 class="page-title">Intelligence <span>artificielle</span></h1>
   <p class="page-desc">
-    Des modèles de langage intégrés dans de vraies applications : exécutés en local,
-    encadrés par du code, et utiles du premier coup.
+    Des modèles de langage intégrés dans de vraies applications : un maître du jeu
+    et un agent qui agit sur l'ordinateur, exécutés en local et encadrés par du code.
   </p>
   <div class="page-count">
     <span id="project-count">0</span> projet(s) IA référencé(s)
@@ -293,18 +294,45 @@
       </div>
     </article>
 
-    <!-- ══ IA_002 — À VENIR ══ -->
-    <article class="project-card reveal soon" id="ia-suivant" aria-label="Prochain projet IA, bientôt">
-      <span class="project-number">IA_002</span>
-      <div class="project-status status-planned"><span>◎</span> En préparation</div>
-      <h3 class="project-title">Prochain projet IA</h3>
-      <p class="project-desc">Un nouvel usage concret des modèles de langage, en cours de développement.</p>
-      <div class="project-footer">
-        <span class="project-link muted">Bientôt disponible</span>
+    <!-- ══ IA_002 — MAJORDOME ══ -->
+    <article class="project-card featured reveal" id="majordome" data-tags="agent llm" data-href="https://github.com/ThomasBalestro/majordome" data-target="_blank">
+      <div>
+        <span class="project-number">IA_002</span>
+        <div class="platform-badge">🛎️ Agent IA — Python + Ollama</div>
+        <div class="project-status status-done"><span>●</span> Terminé · open source</div>
+        <h3 class="project-title">Majordome — agent d'automatisation</h3>
+        <p class="project-desc">
+          Un agent qui accomplit des tâches sur l'ordinateur : on lui écrit « range ce dossier »
+          ou « résume ce compte rendu et ajoute les tâches », il choisit ses outils, observe, puis agit.
+          Chaque modification attend l'accord de l'utilisateur, et tout s'annule.
+        </p>
+        <ul class="project-features">
+          <li>17 outils : fichiers, recherche, écriture, web, calcul, liste de tâches</li>
+          <li>Appels d'outils (function calling) avec un modèle local Ollama, jusqu'à 24 étapes par demande</li>
+          <li>Bon d'autorisation pour chaque action, « tout autoriser » limité à la demande en cours</li>
+          <li>Journal d'annulation : déplacement retour, restauration avant écrasement, corbeille</li>
+          <li>Confinement au dossier choisi, protection contre l'injection de consignes, anti-CSRF et anti-DNS rebinding</li>
+        </ul>
+        <div class="project-tech">
+          <span class="tech-tag">Agent IA</span>
+          <span class="tech-tag">Function calling</span>
+          <span class="tech-tag">Python (stdlib)</span>
+          <span class="tech-tag">Ollama</span>
+          <span class="tech-tag">SSE</span>
+        </div>
+        <div class="project-footer">
+          <a href="https://github.com/ThomasBalestro/majordome" class="project-link" target="_blank" rel="noopener noreferrer">Voir le code sur GitHub →</a>
+        </div>
+      </div>
+      <div class="project-visual capture">
+        <img src="../media/majordome/accord.jpg" width="1200" height="750" alt="Majordome demande l'autorisation de déplacer un fichier : boutons Autoriser, Refuser, Tout autoriser" loading="lazy" />
+      </div>
+      <div class="captures captures-2">
+        <figure><img src="../media/majordome/range.jpg" width="1200" height="750" alt="Dossier rangé par type, avec le journal des modifications annulables" loading="lazy" /><figcaption>Rangement terminé, chaque étape annulable</figcaption></figure>
       </div>
     </article>
 
-<!-- ══ AJOUTE TES PROCHAINS PROJETS IA ICI ══ -->
+    <!-- ══ AJOUTE TES PROCHAINS PROJETS IA ICI ══ -->
 
     <div class="empty-state" id="empty-state" style="display:none">
       <div class="empty-icon">◎</div>
