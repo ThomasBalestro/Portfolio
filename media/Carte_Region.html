@@ -455,6 +455,9 @@
       return { fillColor: getDensityColor(d), weight: 2, color: '#1f2937', fillOpacity: 0.95 };
     }
 
+    // Les noms et codes viennent de sources externes : on les échappe avant tout affichage HTML
+    const esc = v => String(v).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
     function makePopupContent(c) {
       const d = populationByCode[c.code];
       let stats = '';
@@ -471,8 +474,8 @@
       }
       return `
         <div class="info-popup">
-          <b>${c.name}</b><br/>
-          <span class="code">Code INSEE : ${c.code}</span><br/>
+          <b>${esc(c.name)}</b><br/>
+          <span class="code">Code INSEE : ${esc(c.code)}</span><br/>
           Département : ${c.dept.name} (${c.dept.code})
           ${stats}
         </div>
@@ -486,7 +489,7 @@
       const commune = { name, code, dept, layer };
       allCommunes.push(commune);
 
-      layer.bindTooltip(name, {
+      layer.bindTooltip(esc(name), {
         sticky: true,
         className: 'commune-tooltip',
         direction: 'top'
@@ -505,7 +508,7 @@
     // Charge les communes d'un département depuis le CDN jsDelivr
     async function loadDepartment(dept) {
       const slug = dept.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s/g, '-');
-      const url = `https://cdn.jsdelivr.net/gh/gregoiredavid/france-geojson@master/departements/${dept.code}-${slug}/communes-${dept.code}-${slug}.geojson`;
+      const url = `https://cdn.jsdelivr.net/gh/gregoiredavid/france-geojson@5d34ee6d0140c29f785fdb047d9329f1aab58833/departements/${dept.code}-${slug}/communes-${dept.code}-${slug}.geojson`;
 
       try {
         const response = await fetch(url);
@@ -543,7 +546,8 @@
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data = await response.json();
         data.forEach(c => {
-          populationByCode[c.code] = { population: c.population, surface: c.surface };
+          const population = Number(c.population), surface = Number(c.surface);
+          if (Number.isFinite(population) && Number.isFinite(surface)) populationByCode[c.code] = { population, surface };
         });
       } catch (err) {
         console.error(`Erreur population dept ${deptCode}:`, err);
@@ -595,7 +599,10 @@
         matches.forEach(c => {
           const div = document.createElement('div');
           div.className = 'search-item';
-          div.innerHTML = `${c.name} <span class="dept">${c.dept.code}</span>`;
+          const dept = document.createElement('span');
+          dept.className = 'dept';
+          dept.textContent = c.dept.code;
+          div.append(c.name + ' ', dept);
           div.onclick = () => {
             map.fitBounds(c.layer.getBounds(), { maxZoom: 13 });
             c.layer.openPopup();

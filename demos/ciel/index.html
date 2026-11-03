@@ -3,15 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.open-meteo.com https://geocoding-api.open-meteo.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.open-meteo.com https://geocoding-api.open-meteo.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="robots" content="noindex, follow" />
   <title>Ciel — Météo en temps réel (démo)</title>
   <meta name="description" content="Démo réalisée par Thomas Balestro : application météo connectée à l'API publique Open-Meteo." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233b82f6'/%3E%3Ccircle cx='26' cy='26' r='10' fill='%23fde68a'/%3E%3Cpath d='M20 46h26a8 8 0 0 0 0-16 12 12 0 0 0-23 4 6 6 0 0 0-3 12z' fill='white'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="fonts.css" />
   <style>
     :root { --glass: rgba(255,255,255,.14); --glass-2: rgba(255,255,255,.22); --line: rgba(255,255,255,.22); --ink: #fff; --soft: rgba(255,255,255,.75); }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
