@@ -15,6 +15,10 @@
 
   const btn = document.getElementById('mailto-btn');
   if (btn) btn.href = 'mailto:' + email;
+
+  /* CV non publié en ligne : le bouton ouvre une demande par email */
+  const cvBtn = document.getElementById('cv-btn');
+  if (cvBtn) cvBtn.href = 'mailto:' + email + '?subject=' + encodeURIComponent('Demande de CV');
 })();
 
 /* ─── CARTES CLIQUABLES ───
